@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SnoopCow - Gestión Reproductiva</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f7fbf0;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+<div class="fixed top-0 left-0 right-0 bg-white border-b border-gray-300 shadow-sm h-16 flex items-center justify-between px-4 z-50">
+    <div class="flex items-center gap-2">
+        <span class="material-symbols-outlined text-green-700 text-3xl">
+            agriculture
+        </span>
+        <h1 class="font-bold text-xl text-green-700">
+            SnoopCow
+        </h1>
+    </div>
+
+    <div class="flex items-center gap-1 bg-green-50 border border-green-200 rounded-full px-3 py-1">
+        <div class="w-2 h-2 rounded-full bg-green-700"></div>
+        <span class="text-xs">Modo Local Activo</span>
+    </div>
+</div>
+
+<main class="pt-20 pb-24 px-4 max-w-2xl mx-auto space-y-6">
+    
+    <section class="space-y-1">
+        <h2 class="text-2xl font-bold text-gray-900">Gestión Reproductiva</h2>
+        <p class="text-sm text-gray-600">Monitoreo de ciclos, servicios y alertas de parto.</p>
+    </section>
+
+    <div class="relative">
+        <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">search</span>
+        <input class="w-full h-11 pl-10 pr-4 bg-white border border-gray-300 rounded-xl focus:border-green-600 focus:outline-none text-sm shadow-sm" placeholder="Buscar vaca por número o nombre..." type="text"/>
+    </div>
+
+    <section class="bg-white border border-gray-300 p-5 rounded-xl shadow-sm">
+        <div class="flex items-center gap-2 mb-4">
+            <div class="p-2 bg-green-50 text-green-700 rounded-lg">
+                <span class="material-symbols-outlined block">event_available</span>
+            </div>
+            <h3 class="text-xs font-bold text-green-700 uppercase tracking-wider">Nueva Inseminación / Monta Directa</h3>
+        </div>
+        
+        <div class="space-y-4">
+            <div class="flex flex-col gap-1">
+                <label class="text-xs font-medium text-gray-600 px-1">Fecha de la monta o IA</label>
+                <input class="w-full h-11 rounded-lg border border-gray-300 bg-gray-50 focus:border-green-600 focus:outline-none px-3 text-sm" id="fecha-ia" type="date"/>
+            </div>
+
+            <div class="hidden bg-green-50/60 border border-dashed border-green-300 rounded-xl p-4 text-center space-y-1 animate-fade-in" id="resultadoParto">
+                <span class="text-[10px] font-bold text-green-700 uppercase tracking-widest block">Fecha Probable de Parto</span>
+                <p class="text-xl font-bold text-green-900" id="txtFecha">-- / -- / ----</p>
+                <p class="text-xs text-gray-500 italic">Cálculo basado en 283 días promedio de gestación.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="grid grid-cols-2 gap-3">
+        <button class="flex flex-col items-center justify-center p-4 bg-white border border-gray-300 rounded-xl hover:bg-green-50/30 active:scale-95 transition-transform text-center">
+            <span class="material-symbols-outlined text-3xl text-green-700 mb-1" style="font-variation-settings: 'FILL' 1;">pregnant_woman</span>
+            <span class="text-sm font-bold text-gray-900">Preñadas</span>
+            <span class="text-[10px] bg-green-100 text-green-800 px-1.5 py-0.5 rounded mt-1 font-medium">12 Vacas</span>
+        </button>
+
+        <button class="flex flex-col items-center justify-center p-4 bg-white border border-gray-300 rounded-xl hover:bg-green-50/30 active:scale-95 transition-transform text-center">
+            <span class="material-symbols-outlined text-3xl text-red-600 mb-1">local_fire_department</span>
+            <span class="text-sm font-bold text-gray-900">En Celo</span>
+            <span class="text-[10px] bg-red-100 text-red-800 px-1.5 py-0.5 rounded mt-1 font-medium">¡Pilas hoy!</span>
+        </button>
+
+        <button class="col-span-2 flex items-center justify-between p-4 bg-white border border-gray-300 rounded-xl hover:bg-green-50/30 active:scale-95 transition-transform">
+            <div class="flex items-center gap-3">
+                <span class="material-symbols-outlined text-gray-500">hourglass_empty</span>
+                <span class="text-sm font-bold text-gray-900">Vacías / En espera de revisión</span>
+            </div>
+            <div class="flex items-center gap-1 text-gray-400">
+                <span class="text-xs bg-gray-100 text-gray-600 px-2 py-0.5 rounded-full font-medium">3</span>
+                <span class="material-symbols-outlined text-sm">chevron_right</span>
+            </div>
+        </button>
+    </section>
+
+    <section class="space-y-3">
+        <div class="flex justify-between items-center px-1">
+            <h4 class="text-sm font-bold text-gray-900 uppercase tracking-wider text-gray-500 text-xs">Historial y Palpaciones</h4>
+            <span class="text-xs text-gray-400">Últimos movimientos</span>
+        </div>
+
+        <div class="bg-white border border-gray-300 rounded-xl divide-y divide-gray-200 overflow-hidden shadow-sm">
+            <div class="p-4 flex justify-between items-center hover:bg-green-50/20">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-full bg-green-50 flex items-center justify-center text-green-700 text-xs font-bold">
+                        284
+                    </div>
+                    <div>
+                        <p class="text-sm font-bold text-gray-900">Vaca Lucera</p>
+                        <p class="text-xs text-gray-500">Inseminación Toro Holstein • IA: 14/05</p>
+                    </div>
+                </div>
+                <span class="text-[11px] font-semibold text-green-700 bg-green-50 px-2 py-1 rounded-full border border-green-200">Gestando</span>
+            </div>
+
+            <div class="p-4 flex justify-between items-center hover:bg-green-50/20">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-full bg-gray-100 flex items-center justify-center text-gray-600 text-xs font-bold">
+                        128
+                    </div>
+                    <div>
+                        <p class="text-sm font-bold text-gray-900">Vaca Pampa</p>
+                        <p class="text-xs text-gray-500">Revisión veterinaria: Aborto previo</p>
+                    </div>
+                </div>
+                <span class="text-[11px] font-semibold text-amber-700 bg-amber-50 px-2 py-1 rounded-full border border-amber-200">En Espera</span>
+            </div>
+        </div>
+    </section>
+</main>
+
+<button onclick="alert('Opción para registrar parto rápido en desarrollo...')" class="fixed bottom-20 right-4 w-12 h-12 bg-green-700 text-white rounded-full shadow-lg flex items-center justify-center active:scale-90 transition-transform z-40">
+    <span class="material-symbols-outlined">add</span>
+</button>
+
+<div class="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-300 h-16 flex justify-around items-center z-50">
+    <a href="dashboard.html" class="text-gray-500 text-xs flex flex-col items-center">
+        <span class="material-symbols-outlined">dashboard</span>
+        <span>Inicio</span>
+    </a>
+
+    <a href="ganado.html" class="text-gray-500 text-xs flex flex-col items-center">
+        <span class="material-symbols-outlined">pets</span>
+        <span>Ganado</span>
+    </a>
+
+    <a href="produccion.html" class="text-gray-500 text-xs flex flex-col items-center">
+        <span class="material-symbols-outlined">insights</span>
+        <span>Reportes</span>
+    </a>
+
+    <a href="historial.html" class="text-gray-500 text-xs flex flex-col items-center">
+        <span class="material-symbols-outlined">medical_services</span>
+        <span>Sanidad</span>
+    </a>
+</div>
+
+<script>
+    // Listener de la fecha usando una función tradicional
+    const inputFecha = document.getElementById('fecha-ia');
+    const panelResultado = document.getElementById('resultadoParto');
+    const txtFechaParto = document.getElementById('txtFecha');
+
+    inputFecha.addEventListener('change', function() {
+        let valorFecha = inputFecha.value;
+        
+        if (valorFecha) {
+            console.log("Calculando fecha estimada de parto... IA registrada"); // Log de control
+            
+            let fechaServicio = new Date(valorFecha);
+            
+            // Sumar los 283 días exactos de gestación de una vaca promedio
+            fechaServicio.setDate(fechaServicio.getDate() + 283);
+            
+            // Formatear la fecha de manera sencilla y natural
+            let opciones = { day: '2-digit', month: 'short', year: 'numeric' };
+            let fechaFormateada = fechaServicio.toLocaleDateString('es-ES', opciones);
+            
+            txtFechaParto.innerText = fechaFormateada;
+            
+            // Mostrar el panel de cálculo quitando la clase hidden
+            panelResultado.classList.remove('hidden');
+        } else {
+            panelResultado.classList.add('hidden');
+        }
+    });
+</script>
+
+</body>
+</html>

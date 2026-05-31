@@ -1,0 +1,216 @@
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+    body{
+        font-family: 'Inter', sans-serif;
+        background:#f7fbf0;
+    }
+
+    .material-symbols-outlined{
+        font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24;
+    }
+
+    .scroll::-webkit-scrollbar{
+        height:5px;
+    }
+
+    .scroll::-webkit-scrollbar-thumb{
+        background:#bfcaba;
+        border-radius:4px;
+    }
+</style>
+<div class="flex items-center gap-2">
+
+    <span class="material-symbols-outlined text-green-700 text-3xl">
+        agriculture
+    </span>
+
+    <h1 class="text-xl font-bold text-green-700">
+        SnoopCow
+    </h1>
+
+</div>
+
+<div class="flex items-center gap-1 px-3 py-1 bg-green-50 border border-green-200 rounded-full">
+
+    <span class="w-2 h-2 bg-green-700 rounded-full"></span>
+
+    <span class="text-xs">
+        modo local
+    </span>
+
+</div>
+<input
+    id="input-buscar"
+    class="w-full border rounded-xl p-3 mb-3"
+    placeholder="Buscar animal..."
+    type="text"
+/>
+
+<div class="flex gap-2 overflow-x-auto scroll mb-4">
+
+    <button class="bg-green-700 text-white px-4 py-1 rounded-full text-xs">
+        Todos
+    </button>
+
+    <button class="border px-4 py-1 rounded-full text-xs">
+        Norte
+    </button>
+
+    <button class="border px-4 py-1 rounded-full text-xs">
+        Sur
+    </button>
+
+    <button class="border px-4 py-1 rounded-full text-xs">
+        Engorda
+    </button>
+
+</div>
+
+<div id="contenedor-tarjetas" class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-20">
+
+    <div class="bg-white border rounded-xl p-4 flex flex-col gap-3 cursor-pointer">
+
+        <div class="flex justify-between">
+
+            <div class="flex gap-3 items-center">
+
+                <div class="w-12 h-12 bg-gray-100 rounded-lg flex items-center justify-center">
+                    <span class="material-symbols-outlined text-gray-400">image</span>
+                </div>
+
+                <div>
+
+                    <h3 class="font-bold">Margarita</h3>
+                    <span class="text-xs text-gray-500">#1234</span>
+
+                </div>
+
+            </div>
+
+            <span class="text-xs px-2 py-0.5 border rounded">
+                Holstein
+            </span>
+
+        </div>
+
+        <div class="border-t pt-3 grid grid-cols-2 text-sm">
+
+            <div>
+                <p class="text-xs text-gray-400">Peso</p>
+                <p class="font-bold">540 kg</p>
+            </div>
+
+            <div>
+                <p class="text-xs text-gray-400">Lote</p>
+                <p class="font-bold">Norte</p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="bg-white border rounded-xl p-4 flex flex-col gap-3 cursor-pointer">
+
+        <div class="flex justify-between">
+
+            <div class="flex gap-3 items-center">
+
+                <div class="w-12 h-12 bg-gray-100 rounded-lg flex items-center justify-center">
+                    <span class="material-symbols-outlined text-gray-400">image</span>
+                </div>
+
+                <div>
+                    <h3 class="font-bold">Toro Negro</h3>
+                    <span class="text-xs text-gray-500">#5562</span>
+                </div>
+
+            </div>
+
+            <span class="text-xs px-2 py-0.5 border rounded bg-gray-50">
+                Angus
+            </span>
+
+        </div>
+
+        <div class="border-t pt-3 text-sm">
+
+            <p>Peso: <b>820 kg</b></p>
+            <p>Lote: Engorda</p>
+
+        </div>
+
+    </div>
+
+    <div class="bg-white border rounded-xl p-4 flex flex-col gap-3 cursor-pointer">
+
+        <div class="flex justify-between">
+
+            <div class="flex gap-3 items-center">
+
+                <div class="w-12 h-12 bg-gray-100 rounded-lg flex items-center justify-center">
+                    <span class="material-symbols-outlined text-gray-400">image</span>
+                </div>
+
+                <div>
+                    <h3 class="font-bold">Clarita</h3>
+                    <span class="text-xs text-gray-500">#8821</span>
+                </div>
+
+            </div>
+
+            <span class="text-xs border px-2 rounded">
+                Jersey
+            </span>
+
+        </div>
+
+        <div class="border-t pt-3 text-sm">
+
+            <p>Peso: 410 kg</p>
+            <p>Lote: Sur</p>
+
+        </div>
+
+    </div>
+
+    <div class="bg-white border rounded-xl p-4 flex flex-col gap-3 cursor-pointer">
+
+        <div class="flex justify-between">
+
+            <div class="flex gap-3 items-center">
+
+                <div class="w-12 h-12 bg-gray-100 rounded-lg flex items-center justify-center">
+                    <span class="material-symbols-outlined text-gray-400">image</span>
+                </div>
+
+                <div>
+                    <h3 class="font-bold">Berta</h3>
+                    <span class="text-xs text-gray-500">#4490</span>
+                </div>
+
+            </div>
+
+            <span class="text-xs border px-2 rounded">
+                Brown Swiss
+            </span>
+
+        </div>
+
+        <div class="border-t pt-3 text-sm">
+
+            <p>Peso: 615 kg</p>
+            <p>Lote: Norte</p>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="fixed bottom-0 left-0 right-0 bg-white border-t p-4 flex justify-around items-center">
+    <a href="dashboard.html" class="text-xs text-gray-500">Inicio</a>
+    <a href="ganado.html" class="text-green-700 text-xs font-bold">Ganado</a>
+    <a href="produccion.html" class="text-xs text-gray-500">Reportes</a>
+    <a href="#" class="text-xs text-gray-500">Ajustes</a>
+</div>
